@@ -1,11 +1,11 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>com.jucar</groupId>
-    <artifactId>jwt-api</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
-    <name>jwt-api</name>
-    <description>API REST con autenticación JWT</description>
+    <groupId>com.techcore</groupId>
+    <artifactId>secure-auth-service</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <name>secure-auth-service</name>
+    <description>Servicio de autenticación y autorización segura</description>
 
     <parent>
         <groupId>org.springframework.boot</groupId>
@@ -32,7 +32,6 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-r2dbc</artifactId>
         </dependency>
-        <!-- https://mvnrepository.com/artifact/dev.miku/r2dbc-mysql -->
         <dependency>
             <groupId>dev.miku</groupId>
             <artifactId>r2dbc-mysql</artifactId>
@@ -85,6 +84,7 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
+                    <mainClass>com.techcore.secureauth.SecureAuthApplication</mainClass>
                     <excludes>
                         <exclude>
                             <groupId>org.projectlombok</groupId>

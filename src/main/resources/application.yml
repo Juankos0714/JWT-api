@@ -4,10 +4,11 @@ spring:
   r2dbc:
     url: r2dbc:mysql://localhost:3306/authdb
     username: root
-    password:
+    password: carlosmanuel
   security:
     bcrypt:
       strength: 12
-jwt:
-  secret: mySecretKey1234567890abcdef1234567890abcdef
-  expiration: 86400000 # 1 día en milisegundos
+security:
+  token:
+    secret: TechCore2024SecureAuthServiceKeyForJWTTokenGeneration
+    expiration: 86400000 # 1 día en milisegundos

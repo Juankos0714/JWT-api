@@ -1,10 +1,10 @@
-package com.jucar.jwtapi;
+package com.techcore.secureauth;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class JwtapiApplicationTests {
+class SecureAuthApplicationTests {
 
     @Test
     void contextLoads() {

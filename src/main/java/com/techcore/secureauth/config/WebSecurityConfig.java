@@ -1,6 +1,6 @@
-package com.jucar.jwtapi.config;
+package com.techcore.secureauth.config;
 
-import com.jucar.jwtapi.service.JwtService;
+import com.techcore.secureauth.service.AuthenticationFilterService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.reactive.EnableWebFluxSecurity;
@@ -10,21 +10,19 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.server.SecurityWebFilterChain;
 
-
-@Configuration
-@EnableWebFluxSecurity
-public class SecurityConfig {
+@Configuration @EnableWebFluxSecurity
+public class WebSecurityConfig {
 
     @Bean
-    public SecurityWebFilterChain securityWebFilterChain(ServerHttpSecurity http, JwtService jwtService) {
+    public SecurityWebFilterChain securityWebFilterChain(ServerHttpSecurity http, AuthenticationFilterService authenticationFilterService) {
         return http
                 .csrf(ServerHttpSecurity.CsrfSpec::disable)
                 .authorizeExchange(exchanges -> exchanges
-                        .pathMatchers("/api/auth/**").permitAll()
-                        .pathMatchers("/api/admin/**").hasRole("ADMIN")
-                        .pathMatchers("/api/user/**").hasAnyRole("USER", "CLIENT")
+                        .pathMatchers("/api/security/**").permitAll()
+                        .pathMatchers("/api/management/**").hasRole("ADMIN")
+                        .pathMatchers("/api/protected/**").hasAnyRole("USER", "CLIENT")
                         .anyExchange().authenticated())
-                .addFilterAt(jwtService.jwtAuthenticationFilter(), SecurityWebFiltersOrder.AUTHENTICATION)
+                .addFilterAt(authenticationFilterService.jwtAuthenticationFilter(), SecurityWebFiltersOrder.AUTHENTICATION)
                 .build();
     }
 

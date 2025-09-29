@@ -1,4 +1,4 @@
-package com.jucar.jwtapi.config;
+package com.techcore.secureauth.config;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
@@ -8,12 +8,12 @@ import org.springframework.stereotype.Component;
 import java.util.Date;
 
 @Component
-public class JwtUtil {
+public class TokenManager {
 
-    @Value("${jwt.secret}")
+    @Value("${security.token.secret}")
     private String secret;
 
-    @Value("${jwt.expiration}")
+    @Value("${security.token.expiration}")
     private long expiration;
 
     public String generateToken(String username, String role) {

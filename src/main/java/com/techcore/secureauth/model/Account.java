@@ -1,10 +1,10 @@
-package com.jucar.jwtapi.model;
+package com.techcore.secureauth.model;
 
 import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Table;
 
-@Table("users")
-public record User(
+@Table("system_accounts")
+public record Account(
         @Id Long id,
         String username,
         String password,

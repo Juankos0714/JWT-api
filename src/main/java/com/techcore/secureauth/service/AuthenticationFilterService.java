@@ -1,7 +1,6 @@
-package com.jucar.jwtapi.service;
+package com.techcore.secureauth.service;
 
-import com.jucar.jwtapi.config.JwtUtil;
-import org.springframework.security.core.Authentication;
+import com.techcore.secureauth.config.TokenManager;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.ReactiveSecurityContextHolder;
 import org.springframework.stereotype.Component;
@@ -13,12 +12,12 @@ import reactor.core.publisher.Mono;
 import java.util.List;
 
 @Component
-public class JwtService {
+public class AuthenticationFilterService {
 
-    private final JwtUtil jwtUtil;
+    private final TokenManager tokenManager;
 
-    public JwtService(JwtUtil jwtUtil) {
-        this.jwtUtil = jwtUtil;
+    public AuthenticationFilterService(TokenManager tokenManager) {
+        this.tokenManager = tokenManager;
     }
 
     public WebFilter jwtAuthenticationFilter() {
@@ -28,10 +27,10 @@ public class JwtService {
                 return chain.filter(exchange);
             }
             String token = authHeader.substring(7);
-            String username = jwtUtil.getClaims(token).getSubject();
-            if (username != null && jwtUtil.isTokenValid(token, username)) {
+            String username = tokenManager.getClaims(token).getSubject();
+            if (username != null && tokenManager.isTokenValid(token, username)) {
                 var auth = new org.springframework.security.authentication.UsernamePasswordAuthenticationToken(
-                        username, null, List.of(new SimpleGrantedAuthority("ROLE_" + jwtUtil.getClaims(token).get("role", String.class))));
+                        username, null, List.of(new SimpleGrantedAuthority("ROLE_" + tokenManager.getClaims(token).get("role", String.class))));
                 return chain.filter(exchange).contextWrite(ReactiveSecurityContextHolder.withAuthentication(auth));
             }
             return chain.filter(exchange);

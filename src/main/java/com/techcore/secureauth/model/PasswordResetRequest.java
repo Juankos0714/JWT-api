@@ -1,8 +1,8 @@
-package com.jucar.jwtapi.model;
+package com.techcore.secureauth.model;
 
 import jakarta.validation.constraints.NotBlank;
 
-public record ResetPasswordRequest(
+public record PasswordResetRequest(
         @NotBlank String token,
         @NotBlank String newPassword
 ) {}
