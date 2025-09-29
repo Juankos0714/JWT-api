@@ -1,0 +1,156 @@
+### Variables
+@baseUrl = http://localhost:8080/api
+@token = eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJjbGllbnRfdXNlciIsInJvbGUiOiJDTElFTlQiLCJpYXQiOjE3NTkxMTA1NTksImV4cCI6MTc1OTE5Njk1OX0.J5COh2Dn3Wrc1N05MMh6GpVihinL6Sha3-4NKs2VwCbS_PNB3iijrNG9hs_SFAh9
+
+
+
+### 1. Register New User (ADMIN)
+POST {{baseUrl}}/security/register
+Content-Type: application/json
+
+{
+  "username": "admin_user",
+  "password": "AdminPass123!",
+  "email": "admin@techcore.com",
+  "role": "ADMIN"
+}
+
+> {%
+    client.global.set("adminToken", response.body);
+%}
+
+### 2. Register New User (USER)
+POST {{baseUrl}}/security/register
+Content-Type: application/json
+
+{
+  "username": "john_doe",
+  "password": "UserPass123!",
+  "email": "john@techcore.com",
+  "role": "USER"
+}
+
+### 3. Register New User (CLIENT)
+POST {{baseUrl}}/security/register
+Content-Type: application/json
+
+{
+  "username": "client_user",
+  "password": "ClientPass123!",
+  "email": "client@techcore.com",
+  "role": "CLIENT"
+}
+
+### 4. Login with Admin
+POST {{baseUrl}}/security/login
+Content-Type: application/json
+
+{
+  "username": "admin_user",
+  "password": "AdminPass123!"
+}
+
+### 5. Login with User
+POST {{baseUrl}}/security/login
+Content-Type: application/json
+
+{
+  "username": "john_doe",
+  "password": "UserPass123!"
+}
+
+### 6. Login with Client
+POST {{baseUrl}}/security/login
+Content-Type: application/json
+
+{
+  "username": "client_user",
+  "password": "ClientPass123!"
+}
+
+### 7. Request Password Reset
+POST {{baseUrl}}/security/reset-password-request?email=john@techcore.com
+
+### 8. Reset Password (use token from previous response)
+POST {{baseUrl}}/security/reset-password
+Content-Type: application/json
+
+{
+  "token": "paste-token-here",
+  "newPassword": "NewPassword123!"
+}
+
+### 9. Test Admin Endpoint (requires ADMIN role)
+GET {{baseUrl}}/security/management/test
+Authorization: Bearer {{token}}
+
+### 10. Test Protected Endpoint (requires USER or CLIENT role)
+GET {{baseUrl}}/security/protected/test
+Authorization: Bearer {{token}}
+
+### 11. Test Invalid Credentials
+POST {{baseUrl}}/security/login
+Content-Type: application/json
+
+{
+  "username": "john_doe",
+  "password": "WrongPassword"
+}
+
+### 12. Test Duplicate Username
+POST {{baseUrl}}/security/register
+Content-Type: application/json
+
+{
+  "username": "john_doe",
+  "password": "AnotherPass123!",
+  "email": "different@techcore.com",
+  "role": "USER"
+}
+
+### 13. Test Duplicate Email
+POST {{baseUrl}}/security/register
+Content-Type: application/json
+
+{
+  "username": "different_user",
+  "password": "AnotherPass123!",
+  "email": "john@techcore.com",
+  "role": "USER"
+}
+
+### 14. Test Unauthorized Access (no token)
+GET {{baseUrl}}/security/management/test
+
+### 15. Test Access with Wrong Role (USER trying ADMIN endpoint)
+# First login as USER and use that token
+GET {{baseUrl}}/security/management/test
+Authorization: Bearer paste-user-token-here
+
+###############################################
+# WORKFLOW EXAMPLE
+###############################################
+
+### Step 1: Register a new user
+POST {{baseUrl}}/security/register
+Content-Type: application/json
+
+{
+  "username": "test_workflow",
+  "password": "TestPass123!",
+  "email": "test@workflow.com",
+  "role": "USER"
+}
+
+### Step 2: Copy the token from response and paste it in the @token variable above
+
+### Step 3: Test protected endpoint with the token
+GET {{baseUrl}}/security/protected/test
+Authorization: Bearer {{token}}
+
+### Step 4: Try to access admin endpoint (should fail with 403)
+GET {{baseUrl}}/security/management/test
+Authorization: Bearer {{token}}
+
+
+
